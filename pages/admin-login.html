@@ -1,0 +1,80 @@
+<div id="admin-login" class="page-content pt-32 pb-20 min-h-screen bg-orange-50/50">
+        <div class="max-w-md mx-auto px-6">
+            <div class="auth-card p-10 border border-orange-100">
+                
+                <!-- LOGIN TAB -->
+                <div id="login-tab" class="tab-content active">
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lock text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-black text-slate-900">Admin Sign In</h2>
+                        <p class="text-slate-500 mt-2">Access regional logistics controls</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Verification sent to your authorized mobile.');" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Admin Email / ID</label>
+                            <input type="text" placeholder="admin@farmpulse.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none">
+                        </div>
+                        <button class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-slate-800 transition shadow-lg">
+                            Login to Dashboard
+                        </button>
+                        <p class="text-center text-sm text-slate-500">
+                            New administrator? <button type="button" onclick="switchAuthTab('signup')" class="text-green-700 font-bold hover:underline">Create Admin ID</button>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- SIGNUP TAB -->
+                <div id="signup-tab" class="tab-content">
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-plus text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-black text-slate-900">Register Admin</h2>
+                        <p class="text-slate-500 mt-2">Request new staff credentials</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Request submitted to System Administrator for approval.');" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
+                                <input type="text" placeholder="Name" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Staff ID</label>
+                                <input type="text" placeholder="FP-000" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Region Assignment</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none bg-white">
+                                <option>Jaipur </option>
+                                <option>Bikaner</option>
+                                <option>Central Logistics Hub</option>
+                                <option>Inventory Specialist</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Official Email</label>
+                            <input type="email" placeholder="name@farmpulse.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Set Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <button class="w-full bg-green-700 text-white py-4 rounded-xl font-bold hover:bg-green-800 transition shadow-lg">
+                            Request Account
+                        </button>
+                        <p class="text-center text-sm text-slate-500">
+                            Already have an ID? <button type="button" onclick="switchAuthTab('login')" class="text-green-700 font-bold hover:underline">Sign In</button>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,21 @@
+<!-- assets/icons/logo.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="10" y="10" width="80" height="80" rx="20" fill="url(#grad)"/>
+  
+  <!-- Leaf -->
+  <path d="M50 30 C70 35, 75 60, 50 75 C25 60, 30 35, 50 30Z" 
+        fill="white"/>
+
+  <!-- Pulse line -->
+  <polyline points="30,55 40,55 45,45 55,65 60,55 70,55"
+            stroke="#15803d"
+            stroke-width="4"
+            fill="none"/>
+</svg>

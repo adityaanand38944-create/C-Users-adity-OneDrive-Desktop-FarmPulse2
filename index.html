@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmPulse - Direct Growth. Digital Trust.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --brand-green: #15803d;
+            --brand-orange: #f59e0b;
+            --brand-yellow: #fbbf24;
+            --soft-cream: #fffcf5;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--soft-cream);
+        }
+
+        .glass-nav {
+            background: rgba(255, 252, 245, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.1);
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(255, 252, 245, 0.8), rgba(255, 252, 245, 0.7)), 
+                              url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .feature-grid-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #fef3c7;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .feature-grid-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--brand-orange);
+            box-shadow: 0 20px 40px -20px rgba(245, 158, 11, 0.3);
+        }
+
+        .portal-card {
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .portal-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px -15px rgba(120, 53, 15, 0.1);
+        }
+
+        .future-card {
+            background: #1c1917;
+            border: 1px solid #44403c;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .future-card:hover {
+            border-color: var(--brand-yellow);
+            background: #0c0a09;
+            transform: translateY(-8px);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(120, 53, 15, 0.1);
+        }
+
+        .privacy-pillar {
+            background: #fffbeb;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--brand-orange);
+        }
+
+        .logo-symbol {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--brand-green), var(--brand-orange));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.2);
+        }
+
+        .icon-stack {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('home')">
+                <div class="logo-symbol">
+                    <div class="icon-stack">
+                        <i class="fas fa-heart text-white text-xl"></i>
+                        <i class="fas fa-leaf text-[12px] absolute -top-1 -right-1 text-yellow-200"></i>
+                        <i class="fas fa-wave-square text-[10px] absolute mt-1 opacity-50"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-2xl font-black text-green-900 tracking-tighter block leading-none">FarmPulse</span>
+                    <span class="text-[10px] font-bold text-orange-600 uppercase tracking-widest leading-none">Vitality In Every Harvest</span>
+                </div>
+            </div>
+            
+            <div class="flex space-x-4 md:space-x-8 font-bold text-slate-700 overflow-x-auto no-scrollbar">
+                <button onclick="showPage('home')" class="hover:text-green-700 transition whitespace-nowrap">Home</button>
+                <button onclick="showPage('features-hub')" class="hover:text-green-700 transition whitespace-nowrap">Features Hub</button>
+                <button onclick="showPage('future')" class="hover:text-green-700 transition whitespace-nowrap">Future Vision</button>
+                <button onclick="showPage('privacy')" class="hover:text-green-700 transition whitespace-nowrap">Privacy</button>
+                <button onclick="showPage('contact')" class="hover:text-green-700 transition whitespace-nowrap">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active hero-bg min-h-screen pt-20">
+        <header class="py-24 px-6">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative z-10">
+                    <h1 class="text-6xl font-black text-slate-900 leading-tight mb-6">
+                        Fresh From the Heart. <br><span class="text-green-700 underline decoration-orange-400">Directly for You.</span>
+                    </h1>
+                    <p class="text-xl text-slate-700 mb-10 max-w-lg leading-relaxed font-medium">
+                        Connecting the pulse of local farms to the heart of your home. Premium quality, zero middlemen, 100% transparency.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold flex items-center space-x-3 hover:bg-slate-800 transition shadow-xl">
+                            <i class="fab fa-google-play text-2xl text-yellow-400"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] uppercase opacity-70 leading-none">Coming Soon</p>
+                                <p class="text-sm">Google Play</p>
+                            </div>
+                        </button>
+                        <button onclick="showPage('features-hub')" class="bg-white border-2 border-orange-100 text-orange-700 px-8 py-4 rounded-2xl font-bold hover:bg-orange-50 transition shadow-sm">
+                            Explore Features
+                        </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800" class="rounded-[3rem] shadow-2xl h-[450px] w-full object-cover transform rotate-2 ring-8 ring-white/50" alt="Harvest">
+                    <div class="absolute -bottom-6 -left-6 bg-yellow-400 p-6 rounded-3xl shadow-xl transform -rotate-3 hidden md:block">
+                        <p class="text-green-900 font-black text-xl">100% Fresh</p>
+                        <p class="text-green-800 font-bold text-sm">Farm-to-Door</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- FEATURES HUB -->
+    <div id="features-hub" class="page-content pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-16">
+            <h2 class="text-5xl font-black text-slate-900 mb-4">Our Green Ecosystem</h2>
+            <p class="text-xl text-slate-500 max-w-2xl mx-auto">Digitizing the journey from soil to soul. Choose your path to get started.</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+            <!-- Farmer Portal Entry -->
+            <div onclick="showPage('farmer-features')" class="portal-card group cursor-pointer rounded-[2.5rem] overflow-hidden shadow-sm border border-orange-100 hover:border-green-600">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Farmer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-green-900/40 to-transparent"></div>
+                </div>
+                <div class="p-10 text-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tractor text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-slate-900 mb-4">Farmer App</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed">Empowering growers with smart listings, inventory tracking, and soil-health analytics.</p>
+                    <span class="inline-flex items-center text-green-700 font-bold group-hover:translate-x-2 transition-transform">
+                        Explore Farmer Features <i class="fas fa-arrow-right ml-2"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Customer Portal Entry -->
+            <div onclick="showPage('customer-features')" class="portal-card group cursor-pointer rounded-[2.5rem] overflow-hidden shadow-sm border border-orange-100 hover:border-orange-500">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Customer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-orange-900/40 to-transparent"></div>
+                </div>
+                <div class="p-10 text-center">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shopping-basket text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-slate-900 mb-4">Customer App</h3>
+                    <p class="text-slate-500 mb-8 leading-relaxed">Traceable harvests, direct-from-farm shopping, and scheduled healthy deliveries.</p>
+                    <span class="inline-flex items-center text-orange-600 font-bold group-hover:translate-x-2 transition-transform">
+                        Explore Customer Shop <i class="fas fa-arrow-right ml-2"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FARMER FEATURES PAGE -->
+    <div id="farmer-features" class="page-content pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <button onclick="showPage('features-hub')" class="text-slate-400 hover:text-green-700 font-bold mb-8 transition flex items-center">
+                <i class="fas fa-chevron-left mr-2"></i> Back to Hub
+            </button>
+            <div class="flex items-center gap-4 mb-12">
+                <div class="p-4 bg-green-100 text-green-700 rounded-2xl"><i class="fas fa-seedling text-3xl"></i></div>
+                <h2 class="text-5xl font-black text-slate-900">Farmer Toolkit</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-grid-card">
+                    <i class="fas fa-chart-line text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Live Mandi Feed</h4>
+                    <p class="text-slate-500 text-sm">Real-time market comparison with the nearest government Mandis. Stay competitive by pricing your produce based on live local demand.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-boxes-stacked text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Smart Inventory</h4>
+                    <p class="text-slate-500 text-sm">Automatic stock updates as orders flow in. Focus on the farm while the app handles the counting and inventory alerts.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-camera text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Visual Listing</h4>
+                    <p class="text-slate-500 text-sm">Upload photos of your harvest and our AI suggests market pricing based on crop quality and current regional trends.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-wallet text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Instant Settlement</h4>
+                    <p class="text-slate-500 text-sm">Direct UPI payments triggered automatically the moment the delivery partner scans the produce at your gate.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-microscope text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Soil Vitality Tracking</h4>
+                    <p class="text-slate-500 text-sm">Log historical soil tests to receive AI-driven customized organic fertilizer and sustainable crop rotation plans.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-cloud-sun text-orange-500 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Harvest Advisory</h4>
+                    <p class="text-slate-500 text-sm">Hyper-local weather alerts that recommend the perfect window for harvest to maximize shelf-life and nutrient density.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMER FEATURES PAGE -->
+    <div id="customer-features" class="page-content pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <button onclick="showPage('features-hub')" class="text-slate-400 hover:text-orange-600 font-bold mb-8 transition flex items-center">
+                <i class="fas fa-chevron-left mr-2"></i> Back to Hub
+            </button>
+            <div class="flex items-center gap-4 mb-12">
+                <div class="p-4 bg-orange-100 text-orange-600 rounded-2xl"><i class="fas fa-store text-3xl"></i></div>
+                <h2 class="text-5xl font-black text-slate-900">Customer Experience</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-grid-card">
+                    <i class="fas fa-calendar-check text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Subscription Baskets</h4>
+                    <p class="text-slate-500 text-sm">Subscribe to a "Weekly Veggie Box." Get a fresh mix of whatever was harvested that morning, curated by your favorite farmers.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-stopwatch text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Freshness Timer</h4>
+                    <p class="text-slate-500 text-sm">Know exactly how fresh your food is. Every product displays a timer showing hours since harvest (e.g., "Harvested 4 hours ago").</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-map-pin text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Farm Radar</h4>
+                    <p class="text-slate-500 text-sm">Discover active farms within a 10km radius to ensure the lowest carbon footprint and absolute peak-season flavor.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-qrcode text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Harvest DNA</h4>
+                    <p class="text-slate-500 text-sm">Scan any basket to see water usage data, soil health stats, and the story of the farmer who grew your meal.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-comments text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Community Chat</h4>
+                    <p class="text-slate-500 text-sm">Direct communication with farmers. Ask about growing techniques or get notified about upcoming specialty crops.</p>
+                </div>
+                <div class="feature-grid-card">
+                    <i class="fas fa-truck text-green-600 text-3xl mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Vitality Tracking</h4>
+                    <p class="text-slate-500 text-sm">Log your consumption to see the nutritional impact of eating farm-fresh versus store-bought produce over time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FUTURE VISION PAGE -->
+    <div id="future" class="page-content pt-32 pb-20 bg-stone-950 text-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <span class="text-green-400 font-bold uppercase tracking-widest text-sm">Roadmap to 2026</span>
+                <h2 class="text-6xl font-black mb-6 mt-4">Future Vision</h2>
+                <p class="text-stone-400 text-xl max-w-2xl">Building the hardware and software foundations for a zero-waste, high-trust food network.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="future-card">
+                    <div class="w-14 h-14 bg-green-500/20 text-green-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bug text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Satellite Pest Control</h3>
+                    <p class="text-stone-400 leading-relaxed">Warning farmers of incoming pest threats before they hit the field using spectral analysis.</p>
+                </div>
+                <div class="future-card">
+                    <div class="w-14 h-14 bg-yellow-500/20 text-yellow-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-truck-ramp-box text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Waste Reduction & Global Food Security</h3>
+                    <p class="text-stone-400 leading-relaxed">By cutting out the middleman, our app delivers produce faster and fresher, which minimizes spoilage and ensures more food reaches people's plates instead of rotting in storage.</p>
+                </div>
+                <div class="future-card">
+                    <div class="w-14 h-14 bg-orange-500/20 text-orange-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-link text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">DeFi Farmer Credits</h3>
+                    <p class="text-stone-400 leading-relaxed">Replacing high-interest loans with decentralized liquidity based on verified harvest performance.</p>
+                </div>
+                <div class="future-card">
+                    <div class="w-14 h-14 bg-purple-500/20 text-purple-400 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-cubes text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Blockchain Integration: The Digital Passport </h3>
+                    <p class="text-stone-400 leading-relaxed">By using a permanent digital ledger, our app creates a tamper-proof record of every crop's journey, giving customers 100% proof that their food is truly organic and ethically sourced.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY PAGE -->
+    <div id="privacy" class="page-content pt-32 pb-20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="bg-white p-12 rounded-[3rem] shadow-xl border border-orange-50">
+                <div class="flex items-center space-x-4 mb-8">
+                    <div class="w-12 h-12 bg-green-700 rounded-xl flex items-center justify-center text-white">
+                        <i class="fas fa-user-shield text-xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-black text-slate-900">Privacy & Data Ethics</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="privacy-pillar">
+                        <h4 class="font-bold text-green-900 mb-2 flex items-center">
+                            <i class="fas fa-database mr-2 text-orange-600"></i> Farmer Sovereignty
+                        </h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Data generated by the land belongs to the people who farm it. We never share proprietary yield data with third-party chemical corps.</p>
+                    </div>
+                    <div class="privacy-pillar">
+                        <h4 class="font-bold text-green-900 mb-2 flex items-center">
+                            <i class="fas fa-eye-slash mr-2 text-orange-600"></i> Consumer Protection
+                        </h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">Personal data is siloed and encrypted. Your precise location is used only for logistics and is never sold to marketing firms.</p>
+                    </div>
+                </div>
+                <div class="bg-orange-100/30 p-8 rounded-2xl border border-orange-200">
+                    <h3 class="font-black text-green-900 mb-4">The Trust Protocol</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        FarmPulse employs AES-256 encryption. Our team operates on a strict "Leaf-Level" access policy—meaning we only see what is absolutely necessary to verify the pulse of the harvest.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT US PAGE -->
+    <div id="contact" class="page-content pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Info Section -->
+                <div>
+                    <h2 class="text-5xl font-black text-slate-900 mb-6">Get in Touch</h2>
+                    <p class="text-xl text-slate-600 mb-12">We're here to support both our growers and our eaters. Reach out with any questions or feedback.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-center space-x-6">
+                            <div class="w-14 h-14 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest leading-none">Call or WhatsApp</p>
+                                <p class="text-2xl font-black text-slate-900">6377283934</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-6">
+                            <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest leading-none">Email Support</p>
+                                <p class="text-lg font-bold text-slate-700 italic">Soon it will be available </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-6">
+                            <div class="w-14 h-14 bg-yellow-100 text-yellow-700 rounded-2xl flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-400 uppercase tracking-widest leading-none">Headquarters</p>
+                                <p class="text-lg font-bold text-slate-700">Rural Innovation Hub, Rajasthan, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <div class="bg-white p-10 rounded-[2.5rem] shadow-xl border border-orange-50">
+                    <h3 class="text-2xl font-black text-slate-900 mb-8">Send Us Feedback</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your feedback has been received.');" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Your Name</label>
+                                <input type="text" placeholder="John Doe" class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Role</label>
+                                <select class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none transition bg-white">
+                                    <option>Customer</option>
+                                    <option>Farmer</option>
+                                    <option>Logistics Partner</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Message/Feedback</label>
+                            <textarea rows="5" placeholder="Tell us how we can improve..." class="w-full px-5 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none transition resize-none"></textarea>
+                        </div>
+                        <button class="w-full bg-green-800 text-white py-4 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg transform active:scale-[0.98]">
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="admin-login" class="page-content pt-32 pb-20 min-h-screen bg-orange-50/50">
+        <div class="max-w-md mx-auto px-6">
+            <div class="auth-card p-10 border border-orange-100">
+                
+                <!-- LOGIN TAB -->
+                <div id="login-tab" class="tab-content active">
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-green-100 text-green-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lock text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-black text-slate-900">Admin Sign In</h2>
+                        <p class="text-slate-500 mt-2">Access regional logistics controls</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Verification sent to your authorized mobile.');" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Admin Email / ID</label>
+                            <input type="text" placeholder="admin@farmpulse.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-green-500 outline-none">
+                        </div>
+                        <button class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-slate-800 transition shadow-lg">
+                            Login to Dashboard
+                        </button>
+                        <p class="text-center text-sm text-slate-500">
+                            New administrator? <button type="button" onclick="switchAuthTab('signup')" class="text-green-700 font-bold hover:underline">Create Admin ID</button>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- SIGNUP TAB -->
+                <div id="signup-tab" class="tab-content">
+                    <div class="text-center mb-10">
+                        <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-plus text-2xl"></i>
+                        </div>
+                        <h2 class="text-3xl font-black text-slate-900">Register Admin</h2>
+                        <p class="text-slate-500 mt-2">Request new staff credentials</p>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Request submitted to System Administrator for approval.');" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">First Name</label>
+                                <input type="text" placeholder="Jhon" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Last Name</label>
+                                <input type="text" placeholder="Doe" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Region Assignment</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none bg-white">
+                                <option>Jaipur </option>
+                                <option>Bikaner</option>
+                                <option>Central Logistics Hub</option>
+                                <option>Inventory Specialist</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Official Email</label>
+                            <input type="email" placeholder="name@farmpulse.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Set Password</label>
+                            <input type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-orange-500 outline-none">
+                        </div>
+                        <button class="w-full bg-green-700 text-white py-4 rounded-xl font-bold hover:bg-green-800 transition shadow-lg">
+                            Request Account
+                        </button>
+                        <p class="text-center text-sm text-slate-500">
+                            Already have an ID? <button type="button" onclick="switchAuthTab('login')" class="text-green-700 font-bold hover:underline">Sign In</button>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-green-950 py-20 mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-col md:flex-row items-center justify-between border-b border-green-900 pb-12 mb-12 gap-8">
+                <div class="flex items-center space-x-2">
+                    <div class="logo-symbol">
+                        <div class="icon-stack">
+                            <i class="fas fa-heart text-white"></i>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-black text-white">FarmPulse</span>
+                </div>
+                
+                <button onclick="showPage('admin-login')" class="bg-green-800/40 text-green-200 border border-green-700 px-6 py-2.5 rounded-xl font-bold hover:bg-green-700 transition shadow-lg text-sm flex items-center gap-2">
+                    <i class="fas fa-user-shield"></i>
+                    Admin Portal Login
+                </button>
+            </div>
+            
+            <p class="text-green-200/50 text-sm italic">© 2026 FarmPulse. Fresh From the Heart. Directly for You.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            if (tab === 'signup') {
+                document.getElementById('signup-tab').classList.add('active');
+            } else {
+                document.getElementById('login-tab').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
